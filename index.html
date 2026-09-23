@@ -243,6 +243,39 @@ strong.white { color: var(--text); }
   margin-left: auto;
   margin-right: auto;
 }
+/* PHONE CALENDAR CALLOUT — directly under the sub-headline */
+.hero-phone {
+  max-width: 520px;
+  margin: 0 auto 22px;
+  background: rgba(5, 150, 105, 0.08);
+  border: 2px solid var(--emerald);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.hero-phone .phone-icon {
+  width: 36px;
+  height: 60px;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+.hero-phone .phone-main {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.hero-phone .phone-sub {
+  font-size: 12px;
+  color: var(--emerald-dim);
+  font-weight: 600;
+  margin-top: 3px;
+  line-height: 1.4;
+}
 /* WhatsApp proof block — MOVED TO TOP */
 .hero-proof-block {
   background: var(--surface);
@@ -827,7 +860,10 @@ strong.white { color: var(--text); }
   .hero { padding: 40px 0 60px; }
   .hero-eyebrow { font-size: 12px; margin-bottom: 18px; }
   .hero-headline { font-size: 48px; max-width: 900px; margin: 0 auto 14px; }
-  .hero-sub { font-size: 17px; max-width: 720px; margin: 0 auto 28px; }
+  .hero-sub { font-size: 17px; max-width: 720px; margin: 0 auto 20px; }
+  .hero-phone { margin-bottom: 32px; padding: 14px 20px; }
+  .hero-phone .phone-main { font-size: 17px; }
+  .hero-phone .phone-sub { font-size: 13px; }
   .hero-atf-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -909,6 +945,30 @@ strong.white { color: var(--text); }
     <p class="hero-sub">
       365 days mapped for your best career moves, money decisions, and health calls. Built on 3,000 years of numerology, engineered for people who refuse to leave leverage on the table.
     </p>
+    <!-- PHONE CALENDAR CALLOUT -->
+    <div class="hero-phone">
+      <svg class="phone-icon" viewBox="0 0 48 80" width="36" height="60" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="46" height="78" rx="8" fill="#1C1917"/>
+        <rect x="4" y="6" width="40" height="68" rx="4" fill="#fff"/>
+        <rect x="18" y="2.5" width="12" height="2" rx="1" fill="#44403C"/>
+        <path d="M8 6h32a4 4 0 0 1 4 4v8H4v-8a4 4 0 0 1 4-4z" fill="#DC2626"/>
+        <rect x="9" y="10" width="14" height="3" rx="1.5" fill="#fff"/>
+        <g fill="#E7E5E4">
+          <rect x="8" y="22" width="5" height="5" rx="1"/><rect x="15" y="22" width="5" height="5" rx="1"/><rect x="22" y="22" width="5" height="5" rx="1"/><rect x="29" y="22" width="5" height="5" rx="1"/><rect x="36" y="22" width="5" height="5" rx="1"/>
+          <rect x="8" y="29" width="5" height="5" rx="1"/><rect x="15" y="29" width="5" height="5" rx="1"/><rect x="29" y="29" width="5" height="5" rx="1"/><rect x="36" y="29" width="5" height="5" rx="1"/>
+          <rect x="8" y="36" width="5" height="5" rx="1"/><rect x="15" y="36" width="5" height="5" rx="1"/><rect x="22" y="36" width="5" height="5" rx="1"/><rect x="29" y="36" width="5" height="5" rx="1"/><rect x="36" y="36" width="5" height="5" rx="1"/>
+          <rect x="8" y="43" width="5" height="5" rx="1"/><rect x="15" y="43" width="5" height="5" rx="1"/><rect x="22" y="43" width="5" height="5" rx="1"/>
+        </g>
+        <rect x="22" y="29" width="5" height="5" rx="1" fill="#059669"/>
+        <rect x="8" y="53" width="32" height="6" rx="2" fill="#059669"/>
+        <rect x="8" y="62" width="22" height="4" rx="2" fill="#F59E0B"/>
+        <rect x="19" y="76" width="10" height="1.5" rx=".75" fill="#78716C"/>
+      </svg>
+      <div>
+        <div class="phone-main">Goes straight into your phone's calendar. Open it and today's move is already there.</div>
+        <div class="phone-sub">Works with Apple Calendar, Google Calendar and Outlook. No app to download.</div>
+      </div>
+    </div>
     <div class="hero-atf-grid">
       <!-- WhatsApp proof — moved ATF -->
       <div class="hero-proof-block">
@@ -1132,7 +1192,7 @@ strong.white { color: var(--text); }
       <div class="faq-item"><button class="faq-q">What's the difference between this and a full reading?</button><div class="faq-a"><div class="faq-a-inner">The calendar shows universal energy (60%) &mdash; what's happening for everyone. A full 1-on-1 reading adds your Life Path, Vedic chart, and Chinese Zodiac for the other 40%. Calendar is the weather forecast. Reading is your GPS route through the weather.</div></div></div>
       <div class="faq-item"><button class="faq-q">How fast will I see results?</button><div class="faq-a"><div class="faq-a-inner">Immediately. Open it, check today's entry, adjust your schedule. Most people realise their recent wins and losses map perfectly to the energy calendar in the first week.</div></div></div>
       <div class="faq-item"><button class="faq-q">Is this only for entrepreneurs?</button><div class="faq-a"><div class="faq-a-inner">Built for people making career and money decisions &mdash; founders, freelancers, executives, but also anyone employed who wants to time interviews, raise asks, resignations, or negotiations.</div></div></div>
-      <div class="faq-item"><button class="faq-q">What format is it?</button><div class="faq-a"><div class="faq-a-inner">Secure link, delivered instantly to your inbox after purchase. Open on your phone, tablet, or laptop. Most people bookmark the current month. Takes less time than checking Instagram.</div></div></div>
+      <div class="faq-item"><button class="faq-q">What format is it? Can I add it to my phone?</button><div class="faq-a"><div class="faq-a-inner">Yes. You get a calendar file in your inbox the moment you pay. Tap it and every entry drops straight into your phone's calendar: Apple Calendar, Google Calendar or Outlook. No app to download, nothing to log into. Open your calendar in the morning and today's move is already waiting for you.</div></div></div>
       <div class="faq-item"><button class="faq-q">What if I want to go deeper after?</button><div class="faq-a"><div class="faq-a-inner">That's what the free Implementation Call is for (first 50 buyers). If you want a full reading after, we can talk. Zero pressure. The calendar stands on its own.</div></div></div>
     </div>
   </div>
