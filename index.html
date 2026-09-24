@@ -94,20 +94,22 @@ strong.white { color: var(--text); }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--surface3);
-  padding: 10px 20px;
+  background: #FFFFFF;
+  border-bottom: 3px solid var(--amber);
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  height: 58px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 .nav-logo {
   font-family: 'Instrument Serif', serif;
-  font-size: 18px;
+  font-size: 24px;
   color: var(--amber-dim);
   text-decoration: none;
+  letter-spacing: 0.3px;
+  line-height: 1;
 }
 .nav-cta {
   background: var(--red);
@@ -190,7 +192,7 @@ strong.white { color: var(--text); }
   font-size: 13px;
   font-weight: 600;
   color: var(--amber-text);
-  margin-top: 48px;
+  margin-top: 58px;
   line-height: 1.4;
   display: flex;
   flex-direction: column;
@@ -230,7 +232,7 @@ strong.white { color: var(--text); }
   font-weight: 400;
   line-height: 1.15;
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 18px;
 }
 .hero-headline em { color: var(--amber-dim); font-style: italic; }
 .hero-sub {
@@ -854,9 +856,9 @@ strong.white { color: var(--text); }
   .sticky-mobile-cta { display: none !important; }
   body { padding-bottom: 0; }
   .container { padding: 0 24px; }
-  .nav { padding: 12px 32px; }
-  .nav-logo { font-size: 20px; }
-  .urgency-bar { padding: 10px 24px; font-size: 13px; margin-top: 49px; }
+  .nav { padding: 0 32px; height: 64px; }
+  .nav-logo { font-size: 28px; }
+  .urgency-bar { padding: 10px 24px; font-size: 14px; margin-top: 64px; }
   .hero { padding: 40px 0 60px; }
   .hero-eyebrow { font-size: 12px; margin-bottom: 18px; }
   .hero-headline { font-size: 48px; max-width: 900px; margin: 0 auto 14px; }
@@ -942,9 +944,6 @@ strong.white { color: var(--text); }
     <h1 class="hero-headline">
       Sync Your Biggest Moves to the Timing That <em>Multiplies Effort.</em>
     </h1>
-    <p class="hero-sub">
-      365 days mapped for your best career moves, money decisions, and health calls. Built on 3,000 years of numerology, engineered for people who refuse to leave leverage on the table.
-    </p>
     <!-- PHONE CALENDAR CALLOUT -->
     <div class="hero-phone">
       <svg class="phone-icon" viewBox="0 0 48 80" width="36" height="60" aria-hidden="true" focusable="false">
