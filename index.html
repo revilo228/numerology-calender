@@ -105,6 +105,16 @@ p + p { margin-top: 16px; }
 .bump input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--olive); flex-shrink: 0; cursor: pointer; }
 .bump b { display: block; font-size: 15px; }
 .bump span { font-size: 14px; color: var(--slate); }
+.tiers { display: grid; gap: 10px; margin: 4px 0 16px; }
+.tier { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; background: var(--white); position: relative; }
+.tier input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--olive); flex-shrink: 0; cursor: pointer; }
+.tier .t-main { flex: 1; }
+.tier .t-top { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 15px; }
+.tier .t-desc { display: block; font-size: 13.5px; color: var(--slate); margin-top: 2px; }
+.tier:has(input:checked) { border-color: var(--olive); background: var(--olive-soft); }
+.tier .t-tag { position: absolute; top: -10px; right: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--olive); color: #fff; border-radius: 4px; padding: 2px 8px; }
+.rising-only { font-size: 14px; color: var(--slate); margin-top: 10px; text-align: center; }
+.rising-only a { color: var(--ink); font-weight: 700; }
 .guarantee-line { font-size: 13px; color: var(--slate); margin-top: 14px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
 .hero-proof { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .hero-proof img { width: 100%; }
@@ -263,8 +273,8 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
       <aside class="panel" id="buy">
         <h3>The Performance Calendar 2027</h3>
         <p class="sub">All 365 days, in the calendar you already open every morning.</p>
-        <div class="price">$28 <small>one payment</small></div>
-        <span class="deadline">Launch price until 31 December, then $67</span>
+        <div class="price">From $28 <small>one payment</small></div>
+        <span class="deadline">Launch prices until 31 December</span>
         <div class="cd-box js-cd-wrap" aria-live="off"><span>Ends in</span> <b class="js-cd cd">22 days</b></div>
         <ul class="ticks">
           <li>Today's move every morning, already in your calendar</li>
@@ -273,11 +283,13 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
           <li>A short brief at the start of every month</li>
           <li>Bonus: Ask Rafi AI checks any 2027 date for you</li>
         </ul>
-        <label class="bump">
-          <input type="checkbox" id="bump">
-          <div><b>Add a personal numerology reading: +$49</b><span>The calendar shows the energy of each day for everyone. A numerology reading adds your Life Path, so you see how 2027 lands for you.</span></div>
-        </label>
-        <a href="https://buy.stripe.com/14AdRbbd4b4Y8Do9Ueasg0c?utm_source=landing27&amp;utm_medium=hero" class="btn btn-primary btn-block js-buy" data-pos="hero" target="_blank" rel="noopener">Get the Calendar</a>
+        <div class="tiers" role="radiogroup" aria-label="Choose your calendar">
+          <label class="tier"><input type="radio" name="tier" value="std" data-url="https://buy.stripe.com/14AdRbbd4b4Y8Do9Ueasg0c" data-price="$28" data-btn="Get the Calendar"><span class="t-main"><span class="t-top"><span>Standard</span><span>$28</span></span><span class="t-desc">Every day of 2027, the same for everyone.</span></span></label>
+          <label class="tier"><input type="radio" name="tier" value="per" data-url="https://buy.stripe.com/fZu9AV6WOdd606S0jEasg0P" data-price="$42" data-btn="Get My Personal Calendar"><span class="t-main"><span class="t-top"><span>Personal</span><span>$42</span></span><span class="t-desc">Plus your own Personal Year, Month and Day on every date, from your birthday.</span></span></label>
+          <label class="tier"><span class="t-tag">Best value</span><input type="radio" name="tier" value="com" data-url="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q" data-price="$55" data-btn="Get the Complete Calendar" checked><span class="t-main"><span class="t-top"><span>Complete</span><span>$55</span></span><span class="t-desc">Your Personal calendar, plus every 2027 planet change read for your rising sign, and the PDF guide.</span></span></label>
+        </div>
+        <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=hero" class="btn btn-primary btn-block js-buy" data-pos="hero" target="_blank" rel="noopener">Get the Complete Calendar</a>
+        <p class="rising-only">Only want the planet changes for your rising sign? <a href="https://buy.stripe.com/9B628tdlcgpidXI6I2asg0R?utm_source=landing27&amp;utm_medium=rising" target="_blank" rel="noopener">Rising Transits, $33</a></p>
         <p class="under-btn">Works with Apple Calendar, Google Calendar and Outlook. No app to download.</p>
         <p class="guarantee-line">Use it for 30 days. If it doesn't change how you plan your week, message me and I'll refund you in full.</p>
       </aside>
@@ -337,8 +349,8 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
   <div class="wrap">
     <div class="narrow center"><h2>Set up in 2 minutes</h2></div>
     <div class="steps">
-      <div><h3>Pay once</h3><p>$28, one payment. No subscription.</p></div>
-      <div><h3>Join the Telegram</h3><p>After paying you join the private Telegram group. Tap the calendar file pinned there and all 365 days drop into Apple Calendar, Google Calendar or Outlook.</p></div>
+      <div><h3>Pay once</h3><p>From $28, one payment. No subscription.</p></div>
+      <div><h3>Download it</h3><p>After paying you go straight to your calendar file. Tap it and all 365 days drop into Apple Calendar, Google Calendar or Outlook. You also join the private Telegram group for Ask Rafi and the monthly updates.</p></div>
       <div><h3>Check it each morning</h3><p>Today's move is already in your calendar. Put your big asks on the days built for them.</p></div>
     </div>
   </div>
@@ -365,7 +377,7 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
     <h2>This is not for you if...</h2>
     <p class="lead">I'd rather lose the sale than refund you. Read the list.</p>
     <ul>
-      <li><strong>You need every idea proven in a spreadsheet before you'll try a $28 thing.</strong> Numerology is timing, not a formula you can audit.</li>
+      <li><strong>You need every idea proven in a spreadsheet before you'll try a $28 calendar.</strong> Numerology is timing, not a formula you can audit.</li>
       <li><strong>You don't make decisions about your own career or business.</strong> If you can't act on the timing, the calendar can't help you.</li>
       <li><strong>You want it to decide for you.</strong> The calendar tells you when. You still decide what.</li>
     </ul>
@@ -396,7 +408,8 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
       <details><summary>Is this like a horoscope app?</summary><p>No. Horoscope apps describe your personality. This tells you what to do on each day of 2027, based on that day's number, plus the real planet changes. One concrete move a day, not "Mercury is in retrograde".</p></details>
       <details><summary>What does "2027 is an 11 year" mean?</summary><p>Add up 2+0+2+7 and you get 11, a master number. It's a year of big ideas, visibility and sudden breakthroughs. The calendar flags every 11 day and 11 date so you know when that energy peaks.</p></details>
       <details><summary>I'm sceptical of numerology. Will this work for me?</summary><p>Try it for a month. Put your big asks on money days and your rest on recovery days. If you don't notice a difference, message me and I'll refund you.</p></details>
-      <details><summary>How do I get it onto my phone?</summary><p>As soon as you pay you join the private Telegram group, where the calendar file is pinned. Tap it and every day drops into Apple Calendar, Google Calendar or Outlook. No app, nothing to log into.</p></details>
+      <details><summary>How do I get it onto my phone?</summary><p>Right after paying you go straight to your calendar file. Tap it and every day drops into Apple Calendar, Google Calendar or Outlook. No app, nothing to log into. You also get the private Telegram group for Ask Rafi and the monthly updates.</p></details>
+      <details><summary>Which version should I get?</summary><p>Standard is the same calendar for everyone. Personal adds your own Personal Year, Month and Day to every date, worked out from your birthday. Complete adds every 2027 planet change read for your rising sign (your houses), plus a PDF guide. Don't know your rising sign? Use your Vedic Moon sign.</p></details>
       <details><summary>What's the difference between this and a reading?</summary><p>The calendar shows the energy of each day for everyone. A reading adds your own numbers and chart, so you see how those days land for you. The calendar is the weather forecast. A reading is your route through it.</p></details>
       <details><summary>Is this only for business owners?</summary><p>No. It's built for anyone making career or money decisions: founders and freelancers, and employees timing interviews, raise asks, resignations or negotiations.</p></details>
     </div>
@@ -407,16 +420,16 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
 <section class="final alt">
   <div class="wrap">
     <h2>Every big ask you make in 2027 lands on a day. Choose it.</h2>
-    <p class="lead">$28 until 31 December. Then $67.</p>
-    <a href="https://buy.stripe.com/14AdRbbd4b4Y8Do9Ueasg0c?utm_source=landing27&amp;utm_medium=final" class="btn btn-primary js-buy" data-pos="final" target="_blank" rel="noopener">Get the Calendar</a>
+    <p class="lead">Launch prices from $28, until 31 December.</p>
+    <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=final" class="btn btn-primary js-buy" data-pos="final" target="_blank" rel="noopener">Get the Complete Calendar</a>
     <p class="under-btn">30 day money back guarantee.</p>
   </div>
 </section>
 </main>
 
 <div class="sticky" role="region" aria-label="Buy the calendar">
-  <div class="p">$28<small class="js-cd-short">until 31 Dec</small></div>
-  <a href="https://buy.stripe.com/14AdRbbd4b4Y8Do9Ueasg0c?utm_source=landing27&amp;utm_medium=sticky" class="btn btn-primary js-buy" data-pos="sticky" target="_blank" rel="noopener">Get the Calendar</a>
+  <div class="p"><span class="js-tier-price">$55</span><small class="js-cd-short">until 31 Dec</small></div>
+  <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=sticky" class="btn btn-primary js-buy" data-pos="sticky" target="_blank" rel="noopener">Get the Complete Calendar</a>
 </div>
 
 <footer>
@@ -424,18 +437,20 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
 </footer>
 
 <script>
-/* Order bump: ticking the box switches every buy button to the calendar + numerology reading link ($77 total). */
+/* Tier picker: the chosen tier sets every buy button's link, label and the sticky price. */
 (function () {
-  var CAL = 'https://buy.stripe.com/14AdRbbd4b4Y8Do9Ueasg0c';
-  var BUNDLE = 'https://buy.stripe.com/7sYfZjftkc92bPA5DYasg0d';
-  var box = document.getElementById('bump');
+  var radios = document.querySelectorAll('input[name="tier"]');
+  var priceEl = document.querySelector('.js-tier-price');
   function update() {
+    var r = document.querySelector('input[name="tier"]:checked'); if (!r) return;
     document.querySelectorAll('.js-buy').forEach(function (a) {
-      a.href = (box.checked ? BUNDLE : CAL) + '?utm_source=landing27&utm_medium=' + a.dataset.pos + (box.checked ? '&bump=on' : '');
-      a.textContent = box.checked ? 'Get Calendar + Reading' : 'Get the Calendar';
+      a.href = r.dataset.url + '?utm_source=landing27&utm_medium=' + a.dataset.pos + '&tier=' + r.value;
+      a.textContent = r.dataset.btn;
     });
+    if (priceEl) priceEl.textContent = r.dataset.price;
   }
-  box.addEventListener('change', update);
+  radios.forEach(function (r) { r.addEventListener('change', update); });
+  update();
 })();
 /* Countdown: real deadline, the same for everyone. 31 Dec 2026 23:59:59 UK time (GMT in winter).
    After it passes, the countdown hides itself. Then raise the price in Stripe and update the $28 text on this page. */
