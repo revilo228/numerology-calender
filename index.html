@@ -7,7 +7,6 @@
 <meta name="description" content="Every day of 2027 in your phone's calendar: today's move for business, health and relationships, 89 money days, and an alert every time a planet changes sign.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="https://i.postimg.cc/GtVyt4jH/Whats-App-Image-2026-04-17-at-2-39-17-pm.jpg">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
 <style>
 /* Same design system as the consultation page (sekiconsultations): white + mist sections, deep ink,
@@ -120,6 +119,14 @@ p + p { margin-top: 16px; }
 .hero-proof img { width: 100%; }
 .hero-proof p { padding: 12px 16px; font-size: 15px; border-top: 1px solid var(--line-soft); }
 
+/* swipeable client messages under the headline */
+.strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 0 32px; padding-bottom: 8px; align-items: flex-start; }
+.strip figure { flex: 0 0 300px; scroll-snap-align: start; background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.strip img { width: 100%; }
+.strip figcaption { padding: 9px 14px 11px; font-size: 14px; font-weight: 700; line-height: 1.35; }
+.panel > .ticks { margin: 16px 0 0; }
+.proof + p { margin-top: 12px; }
+
 /* problem */
 .quote { font-family: 'Fraunces', Georgia, serif; font-size: 25px; font-style: italic; line-height: 1.35; border-left: 3px solid var(--olive); padding: 4px 0 4px 22px; margin: 28px 0; }
 
@@ -184,7 +191,7 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
 
 @media (max-width: 900px) {
   section { padding: 60px 0; }
-  .hero { padding: 40px 0 52px; }
+  .hero { padding: 28px 0 44px; }
   .hero-grid { grid-template-columns: 1fr; grid-template-areas: "panel" "day" "proof"; }
   .three, .steps { grid-template-columns: 1fr; }
   .proof { columns: 1; }
@@ -194,6 +201,10 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
 }
 @media (max-width: 480px) {
   body { font-size: 16px; }
+  section { padding: 44px 0; }
+  .strip { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; scroll-padding-left: 18px; }
+  .strip figure { flex-basis: 282px; }
+  .tier { padding: 10px 12px; }
   .wrap { padding: 0 18px; }
   .lead { font-size: 17px; }
   .quote { font-size: 21px; }
@@ -211,7 +222,7 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
     <a href="#buy" class="btn btn-primary">Get the Calendar</a>
   </div>
 </header>
-<div class="banner"><strong>2027 is an 11 year</strong>, a master number year. <span class="js-cd-wrap">Launch price ends in <b class="js-cd cd">22 days</b></span></div>
+<div class="banner js-cd-wrap">Launch price ends in <b class="js-cd cd">31 December</b></div>
 
 <main>
 <!-- HERO -->
@@ -255,6 +266,12 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
           <p class="phone-sub"><span class="long">Each morning you see today's move for business, health and relationships, whether it's a money day, and when a planet changes sign. </span>Works with Apple Calendar, Google Calendar and Outlook. No app to download.</p>
         </div>
       </div>
+    <div class="strip" role="region" aria-label="Messages from clients" tabindex="0">
+      <figure><img src="img/job.jpg" alt="WhatsApp messages: Man, I got the job. It works. Thank you so much. Am so grateful to you." width="720" height="437"><figcaption>I told him which day to interview.</figcaption></figure>
+      <figure><img src="img/clarity.jpg" alt="Message: The call was great mate. Gave me good clarity on my path forward. Was a great investment in myself, you need to up your prices!" width="720" height="365"><figcaption>After a call with me.</figcaption></figure>
+      <figure><img src="img/path.jpg" alt="Message: It cleared up what path I should take in the future, together with what I should not do. It would allow me to make better decisions and focus better career wise." width="720" height="469"><figcaption>After a reading.</figcaption></figure>
+      <figure><img src="https://iili.io/qJzR7gp.jpg" alt="Live chat comments: I love that calendar! Well worth the reading and very detailed." width="4096" height="1424" loading="lazy"><figcaption>"I love that calendar!" From my live chat.</figcaption></figure>
+    </div>
     <div class="hero-grid">
 
       <article class="day" aria-label="A real day from the 2027 calendar">
@@ -271,48 +288,46 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
       </article>
 
       <aside class="panel" id="buy">
-        <h3>The Performance Calendar 2027</h3>
-        <p class="sub">All 365 days, in the calendar you already open every morning.</p>
-        <div class="price">From $28 <small>one payment</small></div>
-        <span class="deadline">Launch prices until 31 December</span>
-        <div class="cd-box js-cd-wrap" aria-live="off"><span>Ends in</span> <b class="js-cd cd">22 days</b></div>
-        <ul class="ticks">
-          <li>Today's move every morning, already in your calendar</li>
-          <li>89 money days marked, so you know when to ask</li>
-          <li>An alert each time a planet changes sign, turns retrograde or an eclipse hits</li>
-          <li>A short brief at the start of every month</li>
-          <li>Bonus: Ask Rafi AI checks any 2027 date for you</li>
-        </ul>
+        <h3>Pick your 2027 calendar</h3>
+        <p class="sub">One payment, no subscription.</p>
         <div class="tiers" role="radiogroup" aria-label="Choose your calendar">
           <label class="tier"><input type="radio" name="tier" value="std" data-url="https://buy.stripe.com/14AdRbbd4b4Y8Do9Ueasg0c" data-price="$28" data-btn="Get the Calendar"><span class="t-main"><span class="t-top"><span>Standard</span><span>$28</span></span><span class="t-desc">Every day of 2027, the same for everyone.</span></span></label>
           <label class="tier"><input type="radio" name="tier" value="per" data-url="https://buy.stripe.com/fZu9AV6WOdd606S0jEasg0P" data-price="$42" data-btn="Get My Personal Calendar"><span class="t-main"><span class="t-top"><span>Personal</span><span>$42</span></span><span class="t-desc">Plus your own Personal Year, Month and Day on every date, from your birthday.</span></span></label>
           <label class="tier"><span class="t-tag">Best value</span><input type="radio" name="tier" value="com" data-url="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q" data-price="$55" data-btn="Get the Complete Calendar" checked><span class="t-main"><span class="t-top"><span>Complete</span><span>$55</span></span><span class="t-desc">Your Personal calendar, plus every 2027 planet change read for your rising sign, and the PDF guide.</span></span></label>
         </div>
-        <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=hero" class="btn btn-primary btn-block js-buy" data-pos="hero" target="_blank" rel="noopener">Get the Complete Calendar</a>
+        <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=hero" class="btn btn-primary btn-block js-buy" data-pos="hero" target="_blank" rel="noopener">Get the Complete Calendar, $55</a>
+        <p class="under-btn center"><strong>30 day money back guarantee.</strong> You go straight to your calendar after paying.</p>
+        <ul class="ticks">
+          <li>Today's move every morning, in the calendar you already use</li>
+          <li>89 money days marked, so you know when to ask</li>
+          <li>An alert for every planet change, retrograde and eclipse</li>
+          <li>A monthly brief, and Ask Rafi AI for any 2027 date</li>
+        </ul>
         <p class="rising-only">Only want the planet changes for your rising sign? <a href="https://buy.stripe.com/9B628tdlcgpidXI6I2asg0R?utm_source=landing27&amp;utm_medium=rising" target="_blank" rel="noopener">Rising Transits, $33</a></p>
-        <p class="under-btn">Works with Apple Calendar, Google Calendar and Outlook. No app to download.</p>
-        <p class="guarantee-line">Use it for 30 days. If it doesn't change how you plan your week, message me and I'll refund you in full.</p>
       </aside>
-
-      <figure class="hero-proof">
-        <img src="https://i.postimg.cc/GtVyt4jH/Whats-App-Image-2026-04-17-at-2-39-17-pm.jpg" alt="WhatsApp message from a client: I got the job" width="600" height="600">
-        <p>I told him which day to interview. <strong>He got the job.</strong></p>
-      </figure>
 
     </div>
   </div>
 </section>
 
-<!-- PROBLEM -->
+<!-- PROOF -->
 <section class="alt">
+  <div class="wrap">
+    <div class="narrow center"><h2>What clients said after working with me</h2></div>
+    <div class="proof">
+      <img src="img/more.jpg" alt="Message: The reading was more than what I expected. It's a lot to digest." width="720" height="200" loading="lazy">
+      <img src="img/thanks.jpg" alt="Message: Really appreciate the reading and the time you took as well, explaining the questions I had." width="720" height="290" loading="lazy">
+      <img src="img/talent.jpg" alt="Message: Great consultation, enjoyed it. You really put effort into finding gifts and talent. It really resonates." width="720" height="524" loading="lazy">
+    </div>
+    <p class="center"><a href="#buy" class="btn btn-primary">Pick Your Calendar</a></p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="short">
   <div class="wrap narrow">
-    <span class="eyebrow">The real problem</span>
     <h2>You're not underpaid because you're bad. You're asking on the wrong days.</h2>
-    <p class="lead">You picked the day for the raise conversation because it suited your manager's diary. You booked the interview when the recruiter offered. You sent the proposal when you finally finished it.</p>
-    <p>None of those days were chosen for you.</p>
-    <p class="quote">"I'm doing the work and hitting the numbers. But every time I ask for more, the answer is not right now."</p>
-    <p>So you blame yourself, practise the pitch harder, and hit the same wall.</p>
-    <p>Every day carries its own number. Some days back the ask. Some days work against it. The calendar tells you which is which, so you stop guessing and put your big moves on the days built for them.</p>
+    <p class="lead">You booked the interview when the recruiter offered. You sent the proposal when you finally finished it. The calendar shows you which days back the ask, so you put your big moves there.</p>
   </div>
 </section>
 
@@ -320,82 +335,24 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
 <section class="band">
   <div class="wrap">
     <div class="narrow center">
-      <span class="eyebrow">What's inside</span>
       <h2>Three things in your calendar, every day of 2027.</h2>
-      <p class="lead">You don't read a book or open an app. You open your calendar, the way you already do.</p>
     </div>
     <div class="three">
       <div>
         <div class="role">Every morning</div>
         <h3>Today's move</h3>
-        <p>What to do for business, health and relationships, and what to avoid. Written so you can act on it in a minute.</p>
+        <p>What to do for business, health and relationships, and what to avoid.</p>
       </div>
       <div>
         <div class="role">89 days</div>
         <h3>Money days</h3>
-        <p>The days built for asking: raises, proposals, pricing and closing. Each month's money days are listed in its monthly brief.</p>
+        <p>The days built for asking: raises, proposals, pricing and closing.</p>
       </div>
       <div>
         <div class="role">71 alerts</div>
         <h3>Planet alerts</h3>
-        <p>A heads-up when a planet changes sign, goes retrograde or turns direct, and on every eclipse, with what it means for you.</p>
+        <p>A heads-up when a planet changes sign or turns retrograde, and on every eclipse.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section>
-  <div class="wrap">
-    <div class="narrow center"><h2>Set up in 2 minutes</h2></div>
-    <div class="steps">
-      <div><h3>Pay once</h3><p>From $28, one payment. No subscription.</p></div>
-      <div><h3>Download it</h3><p>After paying you go straight to your calendar file. Tap it and all 365 days drop into Apple Calendar, Google Calendar or Outlook. You also join the private Telegram group for Ask Rafi and the monthly updates.</p></div>
-      <div><h3>Check it each morning</h3><p>Today's move is already in your calendar. Put your big asks on the days built for them.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- BONUSES -->
-<section class="alt">
-  <div class="wrap">
-    <div class="narrow center">
-      <span class="eyebrow">Included</span>
-      <h2>Two extras for 2027</h2>
-    </div>
-    <div class="rows">
-      <div><b>Ask Rafi AI</b><p>Ask "is 8 March a good day to ask for a raise?" in ChatGPT, Gemini or Claude, and it checks every day of 2027 for you. Setup takes 2 minutes and is pinned in the buyers' Telegram group.</p></div>
-      <div><b>12 monthly briefs</b><p>On the 1st of each month: the theme of the month, its money days, and the planet changes coming up.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- NOT FOR YOU -->
-<section>
-  <div class="wrap nfy">
-    <span class="eyebrow">Honest filter</span>
-    <h2>This is not for you if...</h2>
-    <p class="lead">I'd rather lose the sale than refund you. Read the list.</p>
-    <ul>
-      <li><strong>You need every idea proven in a spreadsheet before you'll try a $28 calendar.</strong> Numerology is timing, not a formula you can audit.</li>
-      <li><strong>You don't make decisions about your own career or business.</strong> If you can't act on the timing, the calendar can't help you.</li>
-      <li><strong>You want it to decide for you.</strong> The calendar tells you when. You still decide what.</li>
-    </ul>
-    <p class="note" style="margin-top:16px">Still reading? Then it's for you.</p>
-  </div>
-</section>
-
-<!-- PROOF -->
-<section class="alt">
-  <div class="wrap">
-    <div class="narrow center"><h2>What clients said after working with Rafi</h2></div>
-    <div class="proof">
-      <img src="https://iili.io/qJzRWBf.jpg" alt="Client message" loading="lazy">
-      <img src="https://iili.io/qJzRw22.jpg" alt="Client message" loading="lazy">
-      <img src="https://iili.io/qJzRN7S.jpg" alt="Client message" loading="lazy">
-      <img src="https://iili.io/qJzR7gp.jpg" alt="Client message" loading="lazy">
-      <img src="https://iili.io/qJzRlet.jpg" alt="Client message" loading="lazy">
-      <img src="https://iili.io/qJzRadN.jpg" alt="Client message" loading="lazy">
     </div>
   </div>
 </section>
@@ -421,7 +378,7 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
   <div class="wrap">
     <h2>Every big ask you make in 2027 lands on a day. Choose it.</h2>
     <p class="lead">Launch prices from $28, until 31 December.</p>
-    <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=final" class="btn btn-primary js-buy" data-pos="final" target="_blank" rel="noopener">Get the Complete Calendar</a>
+    <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=final" class="btn btn-primary js-buy" data-pos="final" target="_blank" rel="noopener">Get the Complete Calendar, $55</a>
     <p class="under-btn">30 day money back guarantee.</p>
   </div>
 </section>
@@ -429,7 +386,7 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 24px 40px; text-a
 
 <div class="sticky" role="region" aria-label="Buy the calendar">
   <div class="p"><span class="js-tier-price">$55</span><small class="js-cd-short">until 31 Dec</small></div>
-  <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=sticky" class="btn btn-primary js-buy" data-pos="sticky" target="_blank" rel="noopener">Get the Complete Calendar</a>
+  <a href="https://buy.stripe.com/8x2aEZ94Wa0U06S7M6asg0Q?utm_source=landing27&amp;utm_medium=sticky" class="btn btn-primary js-buy" data-pos="sticky" data-short="1" target="_blank" rel="noopener">Get the Calendar</a>
 </div>
 
 <footer>
@@ -468,7 +425,7 @@ function rafiRef(pos, tier) { return '&client_reference_id=' + encodeURIComponen
     var r = document.querySelector('input[name="tier"]:checked'); if (!r) return;
     document.querySelectorAll('.js-buy').forEach(function (a) {
       a.href = r.dataset.url + '?utm_source=landing27&utm_medium=' + a.dataset.pos + '&tier=' + r.value + rafiRef(a.dataset.pos, r.value);
-      a.textContent = r.dataset.btn;
+      a.textContent = a.dataset.short ? 'Get the Calendar' : r.dataset.btn + ', ' + r.dataset.price;
     });
     if (priceEl) priceEl.textContent = r.dataset.price;
   }
